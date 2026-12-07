@@ -11,12 +11,18 @@ import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import com.example.karflex.R
+import com.google.android.ads.mediationtestsuite.activities.HomeActivity
+import kotlin.random.Random
 
 class VerifyActivity : AppCompatActivity() {
+
+    var generatedOTP: String = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_verify)
+
+        generatedOTP = intent.getStringExtra("OTP_CODE") ?: ""
 
         val btnBack = findViewById<TextView>(R.id.btnBackVerify)
         val etOtp1 = findViewById<EditText>(R.id.etOtp1)
@@ -34,26 +40,45 @@ class VerifyActivity : AppCompatActivity() {
 
         // kirim ulang kode OTP
         tvResend.setOnClickListener {
-            Toast.makeText(this, "Kode OTP baru telah dikirim!", Toast.LENGTH_SHORT).show()
+            val otp = generateOTP()
+            Toast.makeText(this, "Kode OTP baru: ${otp}", Toast.LENGTH_SHORT).show()
+            generatedOTP = otp
         }
 
         // button di klik, dan verifikasi kode otp
         btnVerify.setOnClickListener {
+
             val code = "${etOtp1.text}${etOtp2.text}${etOtp3.text}${etOtp4.text}"
-            // jika kode belum ke-isi semua
+
             if (code.length < 4) {
-                Toast.makeText(this, "Masukkan 4 digit kode verifikasi!", Toast.LENGTH_SHORT).show()
-            }
-            // jika benar, pindah ke Home Activity
-            else {
-                Toast.makeText(this, "Verifikasi Berhasil!", Toast.LENGTH_SHORT).show()
-                val intent = Intent(this, HomeActivity::class.java).apply {
-                }
+                // jika kode belum ke-isi semua
+                Toast.makeText(
+                    this,
+                    "Masukkan 4 digit kode verifikasi!",
+                    Toast.LENGTH_SHORT
+                ).show()
+            } else if (code == generatedOTP) {
+                // Jika input OTP sama dengan generated OTP
+                Toast.makeText(
+                    this,
+                    "Verifikasi Berhasil!",
+                    Toast.LENGTH_SHORT
+                ).show()
+
+                val intent = Intent(this, HomeActivity::class.java)
                 startActivity(intent)
                 finish()
+            } else {
+                // jika benar, pindah ke Home Activity
+                Toast.makeText(
+                    this,
+                    "Kode OTP salah",
+                    Toast.LENGTH_SHORT
+                ).show()
             }
         }
     }
+
     // function untuk pindah input field otomatis, jika 1 box terisi
     private fun setupOtpAutoMove(current: EditText, next: EditText) {
         current.addTextChangedListener(object : TextWatcher {
@@ -63,5 +88,16 @@ class VerifyActivity : AppCompatActivity() {
             }
             override fun afterTextChanged(s: Editable?) {}
         })
+    }
+
+    private fun generateOTP(): String {
+        val temp = StringBuilder()
+
+        for (i in 0 until 4) {
+            val randomNum = (0..9).random()
+            temp.append(randomNum)
+        }
+
+        return temp.toString()
     }
 }

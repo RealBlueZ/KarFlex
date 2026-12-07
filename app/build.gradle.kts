@@ -39,6 +39,7 @@ dependencies {
     implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.core.ktx)
     implementation(libs.material)
+    implementation(libs.mediation.test.suite)
     implementation(libs.play.services.maps)
     implementation("com.google.android.gms:play-services-maps:19.2.0") // google map
     implementation("com.android.volley:volley:1.2.1") // request data JSON

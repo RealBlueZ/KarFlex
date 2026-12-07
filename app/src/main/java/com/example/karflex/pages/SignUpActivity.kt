@@ -66,7 +66,7 @@ class SignUpActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
             // validasi nomor telpon minimal 10 digit atau lebih
-            else if (rawPhone.length < 10){
+            else if (rawPhone.length < 9){
                 Toast.makeText(this, "Nomor minimal 10 angka!", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             } else if (confirmPassword != password) {
